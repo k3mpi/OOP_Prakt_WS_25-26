@@ -54,7 +54,7 @@ public class AnwendungssystemView {
 	public AnwendungssystemView(Stage primaryStage, AnwendungssystemControl anwControl, AnwendungssystemModel anwModel) {
 		
 		this.anwControl = anwControl;
-		this.anwModel = anwModel;
+		//this.anwModel = anwModel;
 		
 		Scene scene = new Scene(this.pane, 700, 340);
     	primaryStage.setScene(scene);
@@ -147,7 +147,7 @@ public class AnwendungssystemView {
 	    btnAnzeige.setOnAction(new EventHandler<ActionEvent>() {
 	    	@Override
 	        public void handle(ActionEvent e) {
-	    		anwControl.zeigeBahnhoefeAn();
+	    		anwControl.zeigeGetraenkeAn();
 	        } 
    	    });
 	    mnItmCsvImport.setOnAction(new EventHandler<ActionEvent>() {
@@ -165,7 +165,7 @@ public class AnwendungssystemView {
 	    mnItmCsvExport.setOnAction(new EventHandler<ActionEvent>() {
 			@Override
 			public void handle(ActionEvent e) {
-				anwControl.schreibeBahnhoefeInCsvDatei();
+				anwControl.schreibeGetraenkeInCsvDatei();
 			}	
 	    });
     }

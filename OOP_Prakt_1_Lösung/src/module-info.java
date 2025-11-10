@@ -1,4 +1,4 @@
-module OOP_Prakt_1_Lösung {
+module OOP_Prakt_1_L {
 	exports ownUtil;
 	exports business;
 	exports gui;

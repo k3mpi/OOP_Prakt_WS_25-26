@@ -25,13 +25,14 @@ public class AnwendungssystemControl {
 	
 	protected void nehmeGetraenkAuf(){
     	try{ 
-    		anwModel.nehmeGetraenkAuf(
+    		Getraenk getraenk = new Getraenk(
     			anwView.txtArtikelnummer.getText(), 
    	            Float.parseFloat(anwView.txtEinkaufspreis.getText()),
    	            Float.parseFloat(anwView.txtVerkaufspreis.getText()),
    	            anwView.txtMitAlkohol.getText(),
    	            anwView.txtBehaeltnisse.getText().split(";")
     		);	
+    		anwModel.nehmeGetraenkAuf(getraenk);	
     		anwView.zeigeInformationsfensterAn("Das Getraenk wurde aufgenommen!");
        	}
        	catch(Exception exc){
@@ -40,7 +41,7 @@ public class AnwendungssystemControl {
     }
 	
 	
-    protected void zeigeBahnhoefeAn(){
+    protected void zeigeGetraenkeAn(){
     	if(anwModel.getGetraenk() != null){
     		anwView.txtAnzeige.setText(
     			this.anwModel.getGetraenk().gibGetraenkZurueck(' '));
@@ -61,16 +62,17 @@ public class AnwendungssystemControl {
 			this.anwView.zeigeFehlermeldungsfensterAn(
 				"IOException beim Lesen!");
 		}
-		catch(Exception exc){
-			this.anwView.zeigeFehlermeldungsfensterAn(
-				"Unbekannter Fehler beim Lesen!");
-		}
+    	catch(Exception exc){
+    	    this.anwView.zeigeFehlermeldungsfensterAn(
+    	        "Unbekannter Fehler beim Lesen: " 
+    	        + exc.getClass().getSimpleName() + " - " + exc.getMessage());
+    	}
+
 	}
 		
-	protected void schreibeBahnhoefeInCsvDatei() {
+	protected void schreibeGetraenkeInCsvDatei() {
 		try {
-			this.anwModel.schreibeBahnhoefeInCsvDatei();
-		
+			this.anwModel.schreibeGetraenkeInCsvDatei();
 		}	
 		catch(IOException exc){
 			this.anwView.zeigeFehlermeldungsfensterAn(

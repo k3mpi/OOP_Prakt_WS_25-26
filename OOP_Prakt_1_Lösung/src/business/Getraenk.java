@@ -65,8 +65,16 @@ public class Getraenk {
 		}
 		return ergebnis	+ this.getBehaeltnisse()[i];
 	}
+ 	public String gibGetraenkZurueck(char trenner){
+ 	    return this.getArtikelnummer() + trenner 
+ 	        + this.getEinkaufspreis() + trenner
+ 	        + this.getVerkaufspreis() + trenner
+ 	        + this.getMitAlkohol() + trenner
+ 	        + this.getBehaeltnisAlsString('_');  // Behältnisse mit '_' trennen
+ 	}
+
 	
-	public String gibGetraenkZurueck(char trenner){
+	public String gibGetraenkZurueck_alt(char trenner){
   		return this.getArtikelnummer() + trenner 
   			+ this.getEinkaufspreis() + trenner
   			+ this.getVerkaufspreis() + trenner
@@ -74,4 +82,5 @@ public class Getraenk {
   		    + this.getBehaeltnisAlsString(trenner) + "\n";
   	}
 }
+
 
